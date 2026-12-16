@@ -1,0 +1,8 @@
+@base = http://localhost:8081
+
+### Sign up
+# @name alice
+POST {{base}}/users
+Content-Type: application/json
+
+{"handle": "alice"}
