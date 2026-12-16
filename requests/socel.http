@@ -6,3 +6,41 @@ POST {{base}}/users
 Content-Type: application/json
 
 {"handle": "alice"}
+
+
+### A second user
+# @name bob
+POST {{base}}/users
+Content-Type: application/json
+
+{"handle": "bob"}
+
+
+### Alice posts
+# @name first
+POST {{base}}/posts
+Authorization: Bearer {{alice.response.body.token}}
+Content-Type: application/json
+
+{ "body": "socel first post"}
+
+
+### Alice second post
+# @name second
+POST {{base}}/posts
+Authorization: Bearer {{alice.response.body.token}}
+Content-Type: application/json
+
+{ "body": "alice second post"}
+
+### A post without a token
+# @name anonymus
+POST {{base}}/posts
+Content-Type: application/json
+
+{"body": "who am i?"}
+
+
+### Alice's posts, newest first
+# @name list
+GET {{base}}/users/alice/posts

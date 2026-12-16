@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/sid995/socel/internal/platform/postgres"
+	"github.com/sid995/socel/internal/posts"
 	"github.com/sid995/socel/internal/users"
 )
 
@@ -48,6 +49,10 @@ func run() error {
 
 	u := users.New(pool)
 	mux.HandleFunc("POST /users", u.Create)
+
+	p := posts.New(pool)
+	mux.HandleFunc("POST /posts", u.Auth(p.Create))
+	mux.HandleFunc("GET /users/{handle}/posts", p.List)
 
 	srv := &http.Server{
 		Addr:              addr,
