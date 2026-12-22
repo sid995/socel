@@ -44,3 +44,41 @@ Content-Type: application/json
 ### Alice's posts, newest first
 # @name list
 GET {{base}}/users/alice/posts
+
+
+### A third user
+# @name carol
+POST {{base}}/users
+Content-Type: application/json
+
+{ "handle": "carol" }
+
+
+### Carol follows alice
+# @name followAlice
+POST {{base}}/users/alice/follow
+Authorization: Bearer {{carol.response.body.token}}
+
+
+### And then she follows Bob
+# @name followBob
+POST {{base}}/users/bob/follow
+Authorization: Bearer {{carol.response.body.token}}
+
+
+### Nobody named to follow
+# @name nobody
+POST {{base}}/users/dave/follow
+Authorization: Bearer {{carol.response.body.token}}
+
+
+### And then she follows Bob
+# @name unfollowBob
+DELETE {{base}}/users/bob/follow
+Authorization: Bearer {{carol.response.body.token}}
+
+
+### And then she follows herself
+# @name followCarol
+POST {{base}}/users/carol/follow
+Authorization: Bearer {{carol.response.body.token}}

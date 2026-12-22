@@ -49,6 +49,8 @@ func run() error {
 
 	u := users.New(pool)
 	mux.HandleFunc("POST /users", u.Create)
+	mux.HandleFunc("POST /users/{handle}/follow", u.Auth(u.Follow))
+	mux.HandleFunc("DELETE /users/{handle}/follow", u.Auth(u.Unfollow))
 
 	p := posts.New(pool)
 	mux.HandleFunc("POST /posts", u.Auth(p.Create))
